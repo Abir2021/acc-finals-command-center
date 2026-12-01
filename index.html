@@ -3,7 +3,107 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ACC Finals Command Center</title>
+  <title>ACC Finals Command Center • 5-Day Mastery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0B0F19',
+            card: '#131A2A',
+            cardHover: '#192236',
+            borderDark: '#232E47',
+            emeraldNeon: '#10B981',
+            crimsonNeon: '#F43F5E',
+            cyanNeon: '#38BDF8',
+            amberNeon: '#F59E0B',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0B0F19;
+      color: #F1F5F9;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0B0F19; }
+    ::-webkit-scrollbar-thumb { background: #232E47; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    .glass-header {
+      background: rgba(11, 15, 25, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .nav-pill-active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(16, 185, 129, 0.14));
+      border-color: #38BDF8;
+      color: #38BDF8;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.15);
+    }
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; }
+      .no-print { display: none !important; }
+      .print-only-block { display: block !important; }
+    }
+    @keyframes mesh-float {
+      0%, 100% { transform: translate(0,0) scale(1); opacity: 0.4; }
+      33% { transform: translate(2%, -3%) scale(1.05); opacity: 0.55; }
+      66% { transform: translate(-2%, 2%) scale(0.98); opacity: 0.45; }
+    }
+    @keyframes logo-pulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(56, 189, 248, 0.25); }
+      50% { box-shadow: 0 0 32px rgba(16, 185, 129, 0.45), 0 0 48px rgba(56, 189, 248, 0.2); }
+    }
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .mesh-bg {
+      position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+    }
+    .mesh-blob {
+      position: absolute; border-radius: 50%; filter: blur(80px);
+      animation: mesh-float 18s ease-in-out infinite;
+    }
+    .mesh-blob-1 { width: 45vw; height: 45vw; top: -15%; left: -10%; background: radial-gradient(circle, rgba(56,189,248,0.18), transparent 70%); }
+    .mesh-blob-2 { width: 40vw; height: 40vw; bottom: -10%; right: -5%; background: radial-gradient(circle, rgba(16,185,129,0.15), transparent 70%); animation-delay: -6s; }
+    .mesh-blob-3 { width: 30vw; height: 30vw; top: 40%; left: 50%; background: radial-gradient(circle, rgba(245,158,11,0.08), transparent 70%); animation-delay: -12s; }
+    .logo-box { animation: logo-pulse 4s ease-in-out infinite; }
+    .tab-view { animation: fade-up 0.35s ease-out; }
+    .nav-tab { transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+    .nav-tab:hover { transform: translateY(-1px); }
+    .case-selector-btn, .mod-btn { transition: all 0.2s ease; }
+    .case-selector-btn:hover, .mod-btn:hover { transform: scale(1.02); }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+  </style>
 </head>
-<body><h1>Placeholder - full content coming</h1></body>
+<body class="min-h-screen flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200">
+  <div class="mesh-bg no-print" aria-hidden="true">
+    <div class="mesh-blob mesh-blob-1"></div>
+    <div class="mesh-blob mesh-blob-2"></div>
+    <div class="mesh-blob mesh-blob-3"></div>
+  </div>
+  <p style="padding:2rem;color:#94a3b8;font-family:system-ui">Loading full ACC Finals Command Center… If this stays blank, hard-refresh (Ctrl+Shift+R).</p>
+  <script src="./app.js"></script>
+</body>
 </html>
